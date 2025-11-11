@@ -1,5 +1,6 @@
 package com.example.playlistmaker
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -84,7 +85,8 @@ fun MainScreen() {
                         .height(66.dp)
                         .width(328.dp)
                         .clickable {
-                            Toast.makeText(context, "Работает", Toast.LENGTH_SHORT).show()
+                            val intent = Intent(context, SearchActivity::class.java)
+                            context.startActivity(intent)
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -182,7 +184,8 @@ fun MainScreen() {
                         .height(66.dp)
                         .width(328.dp)
                         .clickable {
-                            Toast.makeText(context, "Работает", Toast.LENGTH_SHORT).show()
+                            val intent = Intent(context, SettingsActivity::class.java)
+                            context.startActivity(intent)
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
