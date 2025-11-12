@@ -38,3 +38,6 @@ val Typography = Typography(
 val YSDisplay = FontFamily(
     Font(R.font.ystextmedium, FontWeight.Medium)
 )
+val YSRegular = FontFamily(
+    Font(R.font.ystextregular, FontWeight.Medium)
+)
