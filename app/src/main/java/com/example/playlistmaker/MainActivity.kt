@@ -1,6 +1,5 @@
 package com.example.playlistmaker
 
-import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -30,23 +29,77 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavHostController
 import com.example.playlistmaker.ui.theme.PlaylistMakerTheme
 import com.example.playlistmaker.ui.theme.YSDisplay
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
 
+
+enum class Navigate {
+    MAIN,
+    SEARCH,
+    SETTINGS
+}
+
+@Composable
+fun PlaylistHost(navController: NavHostController) {
+
+    val navigateSEARCH: () -> Unit = {
+        navController.navigate(Navigate.SEARCH.name)
+    }
+
+    val navigateSETTINGS: () -> Unit = {
+        navController.navigate(Navigate.SETTINGS.name)
+    }
+
+    val navigateMAIN: () -> Unit = {
+        navController.navigateUp()
+    }
+
+    NavHost(
+        navController = navController,
+        startDestination = Navigate.MAIN.name
+    ) {
+        composable(Navigate.MAIN.name) {
+            MainScreen(
+                search = navigateSEARCH,
+                settings = navigateSETTINGS
+            )
+        }
+
+        composable(Navigate.SEARCH.name) {
+            SearchScreen(
+                onBackClick = navigateMAIN
+            )
+        }
+
+        composable(Navigate.SETTINGS.name) {
+            SettingsScreen(
+                onBackClick = navigateMAIN
+            )
+        }
+    }
+}
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             PlaylistMakerTheme {
-                MainScreen()
+                val navController = rememberNavController()
+                PlaylistHost(navController = navController)
             }
         }
     }
 }
 
 @Composable
-fun MainScreen() {
+fun MainScreen(
+    search: () -> Unit,
+    settings: () -> Unit
+) {
     val context = LocalContext.current
     Column(
         modifier = Modifier
@@ -84,8 +137,7 @@ fun MainScreen() {
                         .height(66.dp)
                         .width(328.dp)
                         .clickable {
-                            val intent = Intent(context, SearchActivity::class.java)
-                            context.startActivity(intent)
+                            search()
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -183,8 +235,7 @@ fun MainScreen() {
                         .height(66.dp)
                         .width(328.dp)
                         .clickable {
-                            val intent = Intent(context, SettingsActivity::class.java)
-                            context.startActivity(intent)
+                            settings()
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
