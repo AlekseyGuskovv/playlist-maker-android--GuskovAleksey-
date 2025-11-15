@@ -1,5 +1,6 @@
-package com.example.playlistmaker
+package com.example.playlistmaker.ui.activity
 
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -52,6 +53,7 @@ import com.example.playlistmaker.ui.theme.YSDisplay
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.playlistmaker.R
 import com.example.playlistmaker.ui.theme.YSRegular
 
 
@@ -511,7 +513,7 @@ fun SettingsScreen(onBackClick: () -> Unit) {
         }
     }
 }
-private fun share(context: android.content.Context) {
+private fun share(context: Context) {
     val shareInt = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
         putExtra(Intent.EXTRA_TEXT, context.getString(R.string.share_text))
@@ -520,7 +522,7 @@ private fun share(context: android.content.Context) {
     context.startActivity(Intent.createChooser(shareInt, context.getString(R.string.share_app)))
 }
 
-private fun contact(context: android.content.Context) {
+private fun contact(context: Context) {
     val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
         data = Uri.parse("mailto:${context.getString(R.string.developer_email)}")
         putExtra(Intent.EXTRA_EMAIL, arrayOf(context.getString(R.string.developer_email)))
@@ -531,7 +533,7 @@ private fun contact(context: android.content.Context) {
 
 }
 
-private fun openUA(context: android.content.Context) {
+private fun openUA(context: Context) {
     val agreementInt = Intent(Intent.ACTION_VIEW).apply {
         data = Uri.parse(context.getString(R.string.urlPracticum))
     }

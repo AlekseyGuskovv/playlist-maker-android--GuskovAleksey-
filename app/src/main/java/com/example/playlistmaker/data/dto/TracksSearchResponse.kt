@@ -1,0 +1,1 @@
+class TracksSearchResponse(val results: List<TrackDto>) : BaseResponse()
