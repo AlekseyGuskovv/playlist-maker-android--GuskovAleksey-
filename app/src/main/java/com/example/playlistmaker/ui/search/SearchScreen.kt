@@ -27,8 +27,7 @@ import androidx.compose.foundation.clickable
 @Composable
 fun SearchScreen(
     modifier: Modifier,
-    viewModel: SearchViewModel,
-    onBackClick: () -> Unit
+    viewModel: SearchViewModel
 ) {
     val screenState by viewModel.searchScreenState.collectAsState()
     var text by remember { mutableStateOf("") }
