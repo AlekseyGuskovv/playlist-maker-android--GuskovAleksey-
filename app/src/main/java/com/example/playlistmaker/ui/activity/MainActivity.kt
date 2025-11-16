@@ -1,5 +1,7 @@
 package com.example.playlistmaker.ui.activity
 
+import SearchScreen
+import SearchViewModel
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -46,6 +48,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 import androidx.navigation.NavHostController
 import com.example.playlistmaker.ui.theme.PlaylistMakerTheme
@@ -65,7 +68,9 @@ enum class Navigate {
 
 @Composable
 fun PlaylistHost(navController: NavHostController) {
-
+    val searchViewModel: SearchViewModel = viewModel(
+        factory = SearchViewModel.getViewModelFactory()
+    )
     val navigateSEARCH: () -> Unit = {
         navController.navigate(Navigate.SEARCH.name)
     }
@@ -91,7 +96,9 @@ fun PlaylistHost(navController: NavHostController) {
 
         composable(Navigate.SEARCH.name) {
             SearchScreen(
-                onBackClick = navigateMAIN
+                viewModel = searchViewModel,
+                onBackClick = navigateMAIN,
+                modifier = Modifier
             )
         }
 
@@ -284,44 +291,6 @@ fun MainScreen(
                 }
             }
         }
-    }
-}
-
-@Composable
-fun SearchScreen(onBackClick: () -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            IconButton(
-                onClick = onBackClick
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.back),
-                    contentDescription = "Назад",
-                    modifier = Modifier.size(16.dp)
-                )
-            }
-
-            Spacer(modifier = Modifier.width(16.dp))
-
-            Text(
-                text = "Поиск",
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Medium,
-                fontFamily = YSDisplay,
-                color = Color.Black
-            )
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        SearchOblast()
     }
 }
 
