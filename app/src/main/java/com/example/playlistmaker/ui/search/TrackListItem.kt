@@ -1,3 +1,4 @@
+package com.example.playlistmaker.ui.search
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.playlistmaker.R
+import com.example.playlistmaker.data.network.Track
+
 @Composable
 fun TrackListItem(track: Track) {
     Row(

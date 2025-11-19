@@ -1,3 +1,7 @@
+package com.example.playlistmaker.ui.search
+
+import com.example.playlistmaker.data.network.Track
+
 sealed class SearchState {
     object Initial: SearchState() // Первоначальное cостояние экрана
     object Searching: SearchState() // Cостояние экрана при начале поиска

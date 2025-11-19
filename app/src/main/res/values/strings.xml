@@ -7,8 +7,20 @@
     <string name="developer_email">gusko@sfedu.ru</string>
     <string name="emailS">Сообщение разработчикам и разработчицам приложения Playlist Maker</string>
     <string name="emailB">Спасибо разработчикам и разработчицам за крутое приложение!</string>
-
+    <string name="error_no_gmail">Почтовое приложение не найдено</string>
     <string name="urlPracticum">https://yandex.ru/legal/practicum_offer/</string>
-
+    <string name="rabotaet">Работает</string>
     <string name="share_text">Попробуй Playlist Maker!</string>
+    <string name="search_txt">Поиск</string>
+    <string name="search_icon">Search Icon</string>
+    <string name="search_clear">Очистить поиск</string>
+    <string name="search_error">Ошибка поиска</string>
+    <string name="search_initial">Введите строку для поиска</string>
+    <string name="connection_error">Проблемы со связью</string>
+    <string name="connection_error2">Загрузка не удалась.Проверьте \n подключение к интернету</string>
+    <string name="next">Перейти</string>
+    <string name="playlists">Плейлисты</string>
+    <string name="favorite">Избранное</string>
+    <string name="settings">Настройки</string>
+    <string name="back">Назад</string>
 </resources>

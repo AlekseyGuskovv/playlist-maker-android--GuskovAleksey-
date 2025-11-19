@@ -1,10 +1,7 @@
 package com.example.playlistmaker.ui.activity
 
-import SearchScreen
-import SearchViewModel
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -39,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.playlistmaker.ui.theme.PlaylistMakerTheme
@@ -47,6 +45,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.playlistmaker.R
+import com.example.playlistmaker.ui.search.SearchScreen
+import com.example.playlistmaker.ui.search.SearchViewModel
 import com.example.playlistmaker.ui.theme.YSRegular
 
 
@@ -117,7 +117,7 @@ fun MainScreen(
     search: () -> Unit,
     settings: () -> Unit
 ) {
-    val context = LocalContext.current
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -161,12 +161,12 @@ fun MainScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Image(
                         painter = painterResource(id = R.drawable.search),
-                        contentDescription = "Поиск",
+                        contentDescription = stringResource(R.string.search_txt),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                     Text(
-                        text = "Поиск",
+                        text = stringResource(R.string.search_txt),
                         color = Color.Black,
                         fontSize = 22.sp,
                         fontFamily = YSDisplay,
@@ -175,7 +175,7 @@ fun MainScreen(
                     )
                     Image(
                         painter = painterResource(id = R.drawable.vector),
-                        contentDescription = "Перейти",
+                        contentDescription = stringResource(R.string.next),
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -186,20 +186,18 @@ fun MainScreen(
                         .fillMaxWidth()
                         .height(66.dp)
                         .width(328.dp)
-                        .clickable {
-                            Toast.makeText(context, "Работает", Toast.LENGTH_SHORT).show()
-                        },
+                        .clickable {},
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Spacer(modifier = Modifier.width(12.dp))
                     Image(
                         painter = painterResource(id = R.drawable.playlist),
-                        contentDescription = "Плейлисты",
+                        contentDescription = stringResource(R.string.playlists),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                     Text(
-                        text = "Плейлисты",
+                        text = stringResource(R.string.playlists),
                         color = Color.Black,
                         fontSize = 22.sp,
                         fontFamily = YSDisplay,
@@ -208,7 +206,7 @@ fun MainScreen(
                     )
                     Image(
                         painter = painterResource(id = R.drawable.vector),
-                        contentDescription = "Перейти",
+                        contentDescription = stringResource(R.string.next),
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -219,20 +217,18 @@ fun MainScreen(
                         .fillMaxWidth()
                         .height(66.dp)
                         .width(328.dp)
-                        .clickable {
-                            Toast.makeText(context, "Работает", Toast.LENGTH_SHORT).show()
-                        },
+                        .clickable {},
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Spacer(modifier = Modifier.width(12.dp))
                     Image(
                         painter = painterResource(id = R.drawable.like),
-                        contentDescription = "Избранное",
+                        contentDescription = stringResource(R.string.favorite),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                     Text(
-                        text = "Избранное",
+                        text = stringResource(R.string.favorite),
                         color = Color.Black,
                         fontSize = 22.sp,
                         fontFamily = YSDisplay,
@@ -241,7 +237,7 @@ fun MainScreen(
                     )
                     Image(
                         painter = painterResource(id = R.drawable.vector),
-                        contentDescription = "Перейти",
+                        contentDescription = stringResource(R.string.next),
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -259,12 +255,12 @@ fun MainScreen(
                     Spacer(modifier = Modifier.width(12.dp))
                     Image(
                         painter = painterResource(id = R.drawable.settings),
-                        contentDescription = "Настройки",
+                        contentDescription = stringResource(R.string.settings),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(16.dp))
                     Text(
-                        text = "Настройки",
+                        text = stringResource(R.string.settings),
                         color = Color.Black,
                         fontSize = 22.sp,
                         fontFamily = YSDisplay,
@@ -273,7 +269,7 @@ fun MainScreen(
                     )
                     Image(
                         painter = painterResource(id = R.drawable.vector),
-                        contentDescription = "Перейти",
+                        contentDescription = stringResource(R.string.next),
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(12.dp))
@@ -301,13 +297,13 @@ fun SettingsScreen(onBackClick: () -> Unit) {
             ) {
                 Icon(
                     painter = painterResource(id = R.drawable.back),
-                    contentDescription = "Назад",
+                    contentDescription = stringResource(R.string.back),
                     modifier = Modifier.size(16.dp)
                 )
             }
 
             Text(
-                text = "Настройки",
+                text = stringResource(R.string.settings),
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Medium,
                 fontFamily = YSDisplay,
@@ -427,18 +423,21 @@ private fun share(context: Context) {
 
 private fun contact(context: Context) {
     val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
-        data = Uri.parse("mailto:${context.getString(R.string.developer_email)}")
+        data = "mailto:${context.getString(R.string.developer_email)}".toUri()
         putExtra(Intent.EXTRA_EMAIL, arrayOf(context.getString(R.string.developer_email)))
         putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.emailS))
         putExtra(Intent.EXTRA_TEXT, context.getString(R.string.emailB))
     }
-    context.startActivity(Intent.createChooser(emailIntent, context.getString(R.string.contact_developers)))
-
+    if (emailIntent.resolveActivity(context.packageManager) != null) {
+        context.startActivity(Intent.createChooser(emailIntent, context.getString(R.string.contact_developers)))
+    } else {
+        Toast.makeText(context,context.getString(R.string.error_no_gmail) , Toast.LENGTH_LONG).show()
+    }
 }
 
 private fun openUA(context: Context) {
     val agreementInt = Intent(Intent.ACTION_VIEW).apply {
-        data = Uri.parse(context.getString(R.string.urlPracticum))
+        data = context.getString(R.string.urlPracticum).toUri()
     }
     context.startActivity(Intent.createChooser(agreementInt, context.getString(R.string.user_agreement)))
 }

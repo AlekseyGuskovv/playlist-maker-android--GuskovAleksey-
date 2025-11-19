@@ -1,3 +1,6 @@
+package com.example.playlistmaker.data.local
+import com.example.playlistmaker.data.dto.TrackDto
+
 class Storage {
     private val listTracks = listOf(
         TrackDto(

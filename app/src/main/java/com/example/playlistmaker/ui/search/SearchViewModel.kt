@@ -1,6 +1,9 @@
+package com.example.playlistmaker.ui.search
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.playlistmaker.creator.Creator
+import com.example.playlistmaker.domain.TracksRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,7 +28,6 @@ class SearchViewModel(
             }
         }
     }
-
 
     companion object {
         fun getViewModelFactory(): ViewModelProvider.Factory =
