@@ -1,4 +1,5 @@
-package com.example.playlistmaker.data.network
+package com.example.playlistmaker.domain
+
 data class Track(
     val trackName: String,
     val artistName: String,

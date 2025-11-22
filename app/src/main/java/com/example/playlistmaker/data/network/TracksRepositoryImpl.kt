@@ -2,6 +2,7 @@ package com.example.playlistmaker.data.network
 import com.example.playlistmaker.data.dto.TracksSearchRequest
 import com.example.playlistmaker.data.dto.TracksSearchResponse
 import com.example.playlistmaker.domain.NetworkClient
+import com.example.playlistmaker.domain.Track
 import com.example.playlistmaker.domain.TracksRepository
 import kotlinx.coroutines.delay
 
@@ -15,7 +16,8 @@ class TracksRepositoryImpl(private val networkClient: NetworkClient) : TracksRep
                 val seconds = it.trackTimeMillis / 1000
                 val minutes = seconds / 60
                 val trackTime = "%02d".format(minutes) + ":" + "%02d".format(seconds - minutes * 60)
-                Track(it.trackName, it.artistName, trackTime) }
+                Track(it.trackName, it.artistName, trackTime)
+            }
         } else {
             emptyList()
         }

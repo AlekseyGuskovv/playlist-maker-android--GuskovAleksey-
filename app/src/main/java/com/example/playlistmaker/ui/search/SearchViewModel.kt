@@ -22,13 +22,19 @@ class SearchViewModel(
             try {
                 _searchScreenState.update { SearchState.Searching }
                 val list = tracksRepository.searchTracks(expression = whatSearch)
-                _searchScreenState.update { SearchState.Success(list = list) }
+                if (list.isEmpty()) {
+                    _searchScreenState.update { SearchState.NothingFound }
+                } else {
+                    _searchScreenState.update { SearchState.Success(list = list) }
+                }
             } catch (e: IOException){
                 _searchScreenState.update { SearchState.Fail(e.message.toString()) }
             }
         }
     }
-
+    fun reset() {
+        _searchScreenState.update { SearchState.Initial }
+    }
     companion object {
         fun getViewModelFactory(): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {

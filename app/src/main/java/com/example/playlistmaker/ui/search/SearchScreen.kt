@@ -72,7 +72,7 @@ fun SearchScreen(
                     Icon(
                         modifier = Modifier.clickable {
                             text = ""
-                            viewModel.search("")
+                            viewModel.reset()
                         },
                         imageVector = Icons.Default.Clear,
                         contentDescription = stringResource(R.string.search_clear)
@@ -113,7 +113,30 @@ fun SearchScreen(
                     }
                 }
             }
+            is SearchState.NothingFound -> {
+                Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(horizontal = 16.dp)
+                            .padding(top = 102.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.not_search),
+                            contentDescription = stringResource(R.string.nothing_found),
+                            modifier = Modifier
+                                .size(120.dp)
+                        )
 
+                        Text(
+                            text = stringResource(R.string.nothing_found),
+                            fontSize = 19.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = Color.Black,
+                            modifier = Modifier.padding(top = 20.dp)
+                        )
+                    }
+                }
+            }
             is SearchState.Fail -> {
                 Box(modifier = modifier.fillMaxSize(),contentAlignment = Alignment.TopCenter) {
                     Column(
