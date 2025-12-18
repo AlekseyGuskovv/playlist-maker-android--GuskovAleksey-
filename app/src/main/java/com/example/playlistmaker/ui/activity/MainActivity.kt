@@ -37,67 +37,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
-import com.example.playlistmaker.ui.theme.PlaylistMakerTheme
-import com.example.playlistmaker.ui.theme.YSDisplay
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.playlistmaker.R
-import com.example.playlistmaker.ui.search.SearchScreen
-import com.example.playlistmaker.ui.search.SearchViewModel
+import com.example.playlistmaker.ui.navigation.PlaylistHost
+import com.example.playlistmaker.ui.theme.PlaylistMakerTheme
+import com.example.playlistmaker.ui.theme.YSDisplay
 import com.example.playlistmaker.ui.theme.YSRegular
 
-
-enum class Navigate {
-    MAIN,
-    SEARCH,
-    SETTINGS
-}
-
-@Composable
-fun PlaylistHost(navController: NavHostController) {
-    val searchViewModel: SearchViewModel = viewModel(
-        factory = SearchViewModel.getViewModelFactory()
-    )
-    val navigateSEARCH: () -> Unit = {
-        navController.navigate(Navigate.SEARCH.name)
-    }
-
-    val navigateSETTINGS: () -> Unit = {
-        navController.navigate(Navigate.SETTINGS.name)
-    }
-
-    val navigateMAIN: () -> Unit = {
-        navController.navigateUp()
-    }
-
-    NavHost(
-        navController = navController,
-        startDestination = Navigate.MAIN.name
-    ) {
-        composable(Navigate.MAIN.name) {
-            MainScreen(
-                search = navigateSEARCH,
-                settings = navigateSETTINGS
-            )
-        }
-
-        composable(Navigate.SEARCH.name) {
-            SearchScreen(
-                viewModel = searchViewModel,
-                modifier = Modifier
-            )
-        }
-
-        composable(Navigate.SETTINGS.name) {
-            SettingsScreen(
-                onBackClick = navigateMAIN
-            )
-        }
-    }
-}
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -114,10 +60,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun MainScreen(
-    search: () -> Unit,
-    settings: () -> Unit
+    openSearch: () -> Unit,
+    openPlaylists: () -> Unit,
+    openFavorites: () -> Unit,
+    openSettings: () -> Unit
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -132,6 +79,7 @@ fun MainScreen(
             modifier = Modifier
                 .padding(top = 30.dp, start = 20.dp)
         )
+
         Spacer(modifier = Modifier.height(32.dp))
 
         Box(
@@ -148,14 +96,13 @@ fun MainScreen(
                     .fillMaxSize()
                     .padding(vertical = 24.dp, horizontal = 16.dp)
             ) {
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(66.dp)
                         .width(328.dp)
-                        .clickable {
-                            search()
-                        },
+                        .clickable { openSearch() },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Spacer(modifier = Modifier.width(12.dp))
@@ -186,7 +133,7 @@ fun MainScreen(
                         .fillMaxWidth()
                         .height(66.dp)
                         .width(328.dp)
-                        .clickable {},
+                        .clickable { openPlaylists() },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Spacer(modifier = Modifier.width(12.dp))
@@ -217,7 +164,7 @@ fun MainScreen(
                         .fillMaxWidth()
                         .height(66.dp)
                         .width(328.dp)
-                        .clickable {},
+                        .clickable { openFavorites() },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Spacer(modifier = Modifier.width(12.dp))
@@ -242,14 +189,13 @@ fun MainScreen(
                     )
                     Spacer(modifier = Modifier.width(12.dp))
                 }
+
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(66.dp)
                         .width(328.dp)
-                        .clickable {
-                            settings()
-                        },
+                        .clickable { openSettings() },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Spacer(modifier = Modifier.width(12.dp))
@@ -292,9 +238,7 @@ fun SettingsScreen(onBackClick: () -> Unit) {
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            IconButton(
-                onClick = onBackClick
-            ) {
+            IconButton(onClick = onBackClick) {
                 Icon(
                     painter = painterResource(id = R.drawable.back),
                     contentDescription = stringResource(R.string.back),
@@ -313,10 +257,8 @@ fun SettingsScreen(onBackClick: () -> Unit) {
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-        ) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -337,12 +279,11 @@ fun SettingsScreen(onBackClick: () -> Unit) {
                     onCheckedChange = {}
                 )
             }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable {
-                        share(context)
-                    }
+                    .clickable { share(context) }
                     .padding(vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -361,12 +302,11 @@ fun SettingsScreen(onBackClick: () -> Unit) {
                     modifier = Modifier.size(20.dp)
                 )
             }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable {
-                        contact(context)
-                    }
+                    .clickable { contact(context) }
                     .padding(vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -385,12 +325,11 @@ fun SettingsScreen(onBackClick: () -> Unit) {
                     modifier = Modifier.size(20.dp)
                 )
             }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable {
-                        openUA(context)
-                    }
+                    .clickable { openUA(context) }
                     .padding(vertical = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -412,6 +351,7 @@ fun SettingsScreen(onBackClick: () -> Unit) {
         }
     }
 }
+
 private fun share(context: Context) {
     val shareInt = Intent(Intent.ACTION_SEND).apply {
         type = "text/plain"
@@ -429,9 +369,11 @@ private fun contact(context: Context) {
         putExtra(Intent.EXTRA_TEXT, context.getString(R.string.emailB))
     }
     if (emailIntent.resolveActivity(context.packageManager) != null) {
-        context.startActivity(Intent.createChooser(emailIntent, context.getString(R.string.contact_developers)))
+        context.startActivity(
+            Intent.createChooser(emailIntent, context.getString(R.string.contact_developers))
+        )
     } else {
-        Toast.makeText(context,context.getString(R.string.error_no_gmail) , Toast.LENGTH_LONG).show()
+        Toast.makeText(context, context.getString(R.string.error_no_gmail), Toast.LENGTH_LONG).show()
     }
 }
 
