@@ -1,6 +1,11 @@
+package com.example.playlistmaker.ui.search
+
+import com.example.playlistmaker.domain.Track
+
 sealed class SearchState {
-    object Initial: SearchState() // Первоначальное cостояние экрана
-    object Searching: SearchState() // Cостояние экрана при начале поиска
-    data class Success(val list: List<Track>): SearchState() // Cостояние экрана при успешном завершении поиска
-    data class Fail(val error: String): SearchState() // Cостояние экрана, если при запросе к серверу произошла ошибка
+    object Initial: SearchState()
+    object Searching: SearchState()
+    object NothingFound: SearchState()
+    data class Success(val list: List<Track>): SearchState()
+    data class Fail(val error: String): SearchState()
 }
